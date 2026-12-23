@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOWL TECH — AI Coding Guides, Obsidian RAG & Operator OS for Solo Founders</title>
 <meta name="description" content="SOWL TECH: 13 tested AI digital products for solo founders, built in the UK — from AI coding guides at £9.99 to the £79 SOWL Governance Kit. 14-day guarantee.">
@@ -183,14 +184,6 @@ footer{text-align:center;color:var(--muted);padding:48px 16px;border-top:1px sol
 <p>Last updated: 23 December 2026 · By truth, by right, by will.</p>
 </div>
 </footer>
-<script>
-const cards=[...document.querySelectorAll('#grid .card')],q=document.getElementById('q'),count=document.getElementById('count');
-let cat='all',max=999;
-function apply(){let n=0;const s=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat.split(' ').includes(cat))&&+c.dataset.price<=max&&(!s||c.dataset.name.includes(s)||c.textContent.toLowerCase().includes(s));c.classList.toggle('hide',!ok);if(ok)n++});count.textContent=n===cards.length?'Showing all '+n+' products':'Showing '+n+' of '+cards.length+' products'}
-q.addEventListener('input',apply);
-document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;apply()});
-document.querySelectorAll('#prices .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#prices .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');max=+b.dataset.max;apply()});
-apply();
-</script>
+<script src="assets/index.js" defer></script>
 </body>
 </html>
