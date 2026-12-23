@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>AI operator kits for solo founders — £9.99 to £79 | SOWL TECH</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tested templates, skills and guides for Claude Code, Codex and Obsidian. Instant download. 14-day refund. AI operator kits for solo founders, £9.99 to £79, plus 4 free packs.">
@@ -18,7 +19,7 @@
 <meta name="twitter:title" content="SOWL TECH — Proof Over Hype">
 <meta name="twitter:description" content="Governed AI products built solo in the UK: AI coding guides, Obsidian RAG, Operator OS. Founder prices, tested before sale.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"SOWL TECH","url":"https://sowltec.com/","founder":{"@type":"Person","name":"Saint Elmo"},"sameAs":["https://www.instagram.com/sowltec","https://www.youtube.com/@SowlTech","https://www.linkedin.com/in/saint-elmo-39ba63372/","https://github.com/sowltech","https://sowltech.gumroad.com/","https://sowltec.substack.com/"]}
+{"@context":"https://schema.org","@type":"Organization","name":"SOWL TECH","url":"https://sowltec.com/","founder":{"@type":"Person","name":"Saint Elmo"},"sameAs":["https://www.tiktok.com/@sowltech","https://x.com/SowlTechHub","https://www.instagram.com/sowltec","https://www.youtube.com/@SowlTech","https://www.linkedin.com/in/saint-elmo-39ba63372/","https://github.com/sowltech","https://sowltech.gumroad.com/","https://sowltec.substack.com/"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"SOWL TECH digital products","itemListElement":[
@@ -203,14 +204,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <p>Last updated: 23 December 2026 · By truth, by right, by will.</p>
 </div>
 </footer>
-<script>
-const cards=[...document.querySelectorAll('#grid .card')],q=document.getElementById('q'),count=document.getElementById('count');
-let cat='all',max=999;
-function apply(){let n=0;const s=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat.split(' ').includes(cat))&&+c.dataset.price<=max&&(!s||c.dataset.name.includes(s)||c.textContent.toLowerCase().includes(s));c.classList.toggle('hide',!ok);if(ok)n++});count.textContent=n===cards.length?'Showing all '+n+' products':'Showing '+n+' of '+cards.length+' products'}
-q.addEventListener('input',apply);
-document.querySelectorAll('#cats .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cats .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;apply()});
-document.querySelectorAll('#prices .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#prices .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');max=+b.dataset.max;apply()});
-apply();
-</script>
+<script src="assets/index.js" defer></script>
 </body>
 </html>
