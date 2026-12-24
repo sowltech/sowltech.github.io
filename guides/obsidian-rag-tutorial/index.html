@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Obsidian RAG Tutorial: Let AI Answer From Your Own Notes | SOWL TECH</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="description" content="Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested 20-line Python recall script and a five-question check. No embeddings needed.">
+<meta name="description" content="Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested Python recall script and a five-question check. No embeddings needed.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sowltec.com/guides/obsidian-rag-tutorial/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="SOWL TECH"><meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Obsidian RAG Tutorial: Let AI Answer From Your Own Notes"><meta property="og:description" content="Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested 20-line Python recall script and a five-question check. No embeddings needed."><meta property="og:url" content="https://sowltec.com/guides/obsidian-rag-tutorial/">
-<meta property="og:image" content="https://sowltec.com/assets/og-obsidian-brain.jpg"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Obsidian RAG tutorial: let AI answer from your own notes", "description": "Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested 20-line Python recall script and a five-question check. No embeddings needed.", "image": "https://sowltec.com/assets/og-obsidian-brain.jpg", "dateModified": "2026-12-24", "inLanguage": "en-GB", "mainEntityOfPage": "https://sowltec.com/guides/obsidian-rag-tutorial/", "author": {"@type": "Person", "name": "Saint Elmo", "url": "https://sowltec.com/about"}, "publisher": {"@type": "Organization", "name": "SOWL TECH", "url": "https://sowltec.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sowltec.com/"}, {"@type": "ListItem", "position": 2, "name": "Obsidian RAG tutorial", "item": "https://sowltec.com/guides/obsidian-rag-tutorial/"}]}]</script>
+<meta property="og:title" content="Obsidian RAG Tutorial: Let AI Answer From Your Own Notes"><meta property="og:description" content="Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested Python recall script and a five-question check. No embeddings needed."><meta property="og:url" content="https://sowltec.com/guides/obsidian-rag-tutorial/">
+<meta property="og:image" content="https://sowltec.com/assets/og-obsidian-brain.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sowltec.com/assets/og-obsidian-brain.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Obsidian RAG tutorial: let AI answer from your own notes", "description": "Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested Python recall script and a five-question check. No embeddings needed.", "image": "https://sowltec.com/assets/og-obsidian-brain.jpg", "dateModified": "2026-12-24", "inLanguage": "en-GB", "mainEntityOfPage": "https://sowltec.com/guides/obsidian-rag-tutorial/", "author": {"@type": "Person", "name": "Saint Elmo", "url": "https://sowltec.com/about"}, "publisher": {"@type": "Organization", "name": "SOWL TECH", "url": "https://sowltec.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sowltec.com/"}, {"@type": "ListItem", "position": 2, "name": "Obsidian RAG tutorial", "item": "https://sowltec.com/guides/obsidian-rag-tutorial/"}]}]</script>
 <style>
 :root{--bg:#070604;--card:#17130b;--gold:#f5c542;--gold2:#ffe08a;--text:#fff8e7;--muted:#cbbd9a;--line:#3a2f18}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;overflow-wrap:break-word}
@@ -47,7 +47,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}footer{text-ali
   decisions/        what you decided, and why
   projects/         one note per live project
   reference/        prices, suppliers, how-tos
-  private/          never read by the AI</pre>
+  private/          outside this example's allowed folders</pre>
 <h2>Step 2: write notes that can be found</h2>
 <p>Use a specific title, put the answer in the first line, and add a date so old facts are easy to spot.</p>
 <pre>---
@@ -58,34 +58,65 @@ The pilot price is £599 per month.
 Why: covers setup time plus two support calls.
 Replaces: the £450 price from September.</pre>
 <h2>Step 3: add bounded recall</h2>
-<p>"Bounded" means the tool may read only the folders you name, returns only a few notes, and says so when it finds nothing. This short Python script does all three. We ran it before publishing. It uses no extra packages and changes no files.</p>
+<p>"Bounded" means this example searches named folders, limits file sizes and results, and refuses linked files that leave those folders. It prints up to five candidate paths, not the note contents. It is a read-only starter example, not a security sandbox. Use a disposable test vault first.</p>
 <pre>import sys
 from pathlib import Path
 
-VAULT = Path(&quot;vault&quot;)                       # your Obsidian folder
-ALLOWED = [&quot;decisions&quot;, &quot;projects&quot;]         # the only folders it may read
+VAULT = Path(&quot;vault&quot;).resolve(strict=True)
+ALLOWED = (&quot;decisions&quot;, &quot;projects&quot;)
+MAX_BYTES = 256 * 1024
+MAX_FILES = 5000
 
 words = {w.lower() for w in sys.argv[1:] if len(w) &gt; 3}
-hits = []
+if not words:
+    sys.exit(&quot;Enter a searchable term of at least four characters.&quot;)
+
+hits, scanned, skipped = [], 0, 0
 for folder in ALLOWED:
-    for note in (VAULT / folder).rglob(&quot;*.md&quot;):
-        text = note.read_text(encoding=&quot;utf-8&quot;).lower()
+    root = VAULT / folder
+    if not root.exists():
+        continue
+    if root.is_symlink() or root.resolve() != root:
+        sys.exit(&quot;Refusing linked allowed folder.&quot;)
+    for note in root.rglob(&quot;*.md&quot;):
+        scanned += 1
+        if scanned &gt; MAX_FILES:
+            sys.exit(&quot;Scan limit reached; narrow the allowed folders.&quot;)
+        try:
+            if note.is_symlink() or not note.resolve(strict=True).is_relative_to(root):
+                skipped += 1
+                continue
+            if not note.is_file():
+                continue
+            with note.open(&quot;rb&quot;) as f:
+                data = f.read(MAX_BYTES + 1)
+            if len(data) &gt; MAX_BYTES:
+                skipped += 1
+                continue
+            text = data.decode(&quot;utf-8&quot;).lower()
+        except (OSError, UnicodeError):
+            skipped += 1
+            continue
         score = sum(word in text for word in words)
         if score:
             hits.append((score, note))
 
+if skipped:
+    print(f&quot;Skipped {skipped} linked, unreadable or oversized files.&quot;,
+          file=sys.stderr)
 if not hits:
-    sys.exit(&quot;No matching notes. Do not guess.&quot;)
+    sys.exit(&quot;No matching notes in readable files. Do not guess.&quot;)
 for score, note in sorted(hits, key=lambda h: (-h[0], str(h[1])))[:5]:
-    print(score, note)
+    print(score, Path(&quot;vault&quot;) / note.relative_to(VAULT))
 </pre>
-<p>Save it as <code>recall.py</code> next to your vault and run it:</p>
+<p>Use Python 3.9 or newer. Save it as <code>recall.py</code> next to your vault and run it:</p>
 <pre>$ python3 recall.py what is the pilot price
 2 vault/decisions/pricing.md
 
 $ python3 recall.py holiday rota
-No matching notes. Do not guess.</pre>
+No matching notes in readable files. Do not guess.</pre>
 <h2>Step 4: tell the AI how to use what it finds</h2>
+<p>Open the returned notes yourself, select only relevant text, and give that text to your AI. If a note was skipped or an old and new note conflict, check the source dates manually before trusting the answer.</p>
 <pre>Answer only from the notes below. Name the note each fact came from.
 If the notes do not contain the answer, say "not in my notes" and stop.</pre>
 <h2>Step 5: test it with five questions</h2>
@@ -93,8 +124,8 @@ If the notes do not contain the answer, say "not in my notes" and stop.</pre>
 <p>If it fails, fix the notes before you change the tool. An unclear title or a missing index line is the usual cause.</p>
 <h2>Keeping it private</h2>
 <p>The script above runs entirely on your computer. If you then paste the notes into a cloud AI, those notes go to that provider. For sensitive material, use a model that runs on your own machine, and keep passwords and customer records out of the vault altogether.</p>
-<div class="card"><div class="price">£19.99</div><p class="sale" data-launch>About £14.99 with code LAUNCH25, ends 6 January 2027<span data-countdown></span></p>
-<h2>Obsidian Brain RAG Pack</h2><p>A ready-made vault template with index and recall map, a shortcut bot that tells you which 1 to 5 pages to load for a task, a recall skill, templates and a 15-minute setup guide. Built on an MIT-licensed core.</p><a class="btn" href="https://sowltech.gumroad.com/l/cgwndj/LAUNCH25?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=obsidian_rag_pack">Get the Obsidian pack →</a><p class="muted">Instant download · one-time payment · 14-day money-back guarantee</p></div>
+<div class="card"><div class="price">£19.99</div><p class="sale" data-launch hidden>About £14.99 with code LAUNCH25, ends 6 January 2027<span data-countdown></span></p>
+<h2>Obsidian Brain RAG Pack</h2><p>A ready-made vault template with index and recall map, a shortcut bot that tells you which 1 to 5 pages to load for a task, a recall skill, templates and a 15-minute setup guide. Built on an MIT-licensed core.</p><a class="btn" data-launch-link href="https://sowltech.gumroad.com/l/cgwndj?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=obsidian_rag_pack">Get the Obsidian pack →</a><p class="muted">Instant download · one-time payment · 14-day money-back guarantee</p></div>
 <h2>Common questions</h2><p><strong>Does Obsidian have RAG built in?</strong><br>Not as a core feature. You can add it with community plugins, or use an outside tool that reads your vault folder, as this tutorial does.</p><p><strong>Can I do this without sending my notes to the cloud?</strong><br>Yes. The recall step runs locally. To keep the answering step private as well, use a local model.</p>
 </main>
 <p><strong>More guides:</strong> <a href="/guides/claude-code-for-beginners/">Claude Code for beginners</a> · <a href="/guides/ai-memory-second-brain/">AI memory and second brain</a> · <a href="/guides/eu-ai-act-fria-template/">EU AI Act FRIA template</a> · <a href="/guides/ai-receptionist-uk/">AI receptionist for UK businesses</a></p>
