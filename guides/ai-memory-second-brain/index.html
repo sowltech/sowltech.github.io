@@ -4,62 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>AI Memory and Second Brain for Solo Founders | SOWL TECH</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Build an AI second brain and agent memory you own: local notes, governed recall, audit trails for your personal AI agent and AI workflows. Obsidian Brain RAG Pack £19.99 and Operator OS £39, 14-day guarantee.">
+<title>AI Second Brain: A Simple System for Solo Founders | SOWL TECH</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="description" content="Set up an AI second brain you own: what to record, a copy-paste decision template, a 15-minute weekly review, and rules that stop your AI inventing answers.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sowltec.com/guides/ai-memory-second-brain/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="SOWL TECH">
-<meta property="og:title" content="AI Memory and Second Brain for Solo Founders">
-<meta property="og:description" content="Your notes, your machine, your rules. A second brain your AI can actually use.">
-<meta property="og:url" content="https://sowltec.com/guides/ai-memory-second-brain/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SOWL TECH"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="AI Second Brain: A Simple System for Solo Founders"><meta property="og:description" content="Set up an AI second brain you own: what to record, a copy-paste decision template, a 15-minute weekly review, and rules that stop your AI inventing answers."><meta property="og:url" content="https://sowltec.com/guides/ai-memory-second-brain/">
+<meta property="og:image" content="https://sowltec.com/assets/og-operator-os.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to build an AI second brain you own", "description": "Set up an AI second brain you own: what to record, a copy-paste decision template, a 15-minute weekly review, and rules that stop your AI inventing answers.", "image": "https://sowltec.com/assets/og-operator-os.jpg", "dateModified": "2026-12-24", "inLanguage": "en-GB", "mainEntityOfPage": "https://sowltec.com/guides/ai-memory-second-brain/", "author": {"@type": "Person", "name": "Saint Elmo", "url": "https://sowltec.com/about"}, "publisher": {"@type": "Organization", "name": "SOWL TECH", "url": "https://sowltec.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sowltec.com/"}, {"@type": "ListItem", "position": 2, "name": "AI memory and second brain", "item": "https://sowltec.com/guides/ai-memory-second-brain/"}]}]</script>
 <style>
-:root{--bg:#0a0c1c;--card:#141833;--gold:#f5c542;--blue:#78c8ff;--text:#f2f4ff;--muted:#aab3d6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.wrap{max-width:820px;margin:0 auto;padding:24px}h1{font-size:clamp(32px,6vw,52px);line-height:1.15}
-a{color:var(--blue)}.muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid #262c5c;border-radius:16px;padding:22px;margin:28px 0}
-.price{color:var(--gold);font-size:28px;font-weight:800}
-.btn{display:inline-block;background:var(--gold);color:#141414;font-weight:800;padding:12px 24px;border-radius:12px;text-decoration:none}
-footer{text-align:center;color:var(--muted);padding:40px 16px}
+:root{--bg:#070604;--card:#17130b;--gold:#f5c542;--gold2:#ffe08a;--text:#fff8e7;--muted:#cbbd9a;--line:#3a2f18}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;overflow-wrap:break-word}
+.wrap{max-width:800px;margin:0 auto;padding:24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;color:var(--gold)}h2{font-size:clamp(22px,4vw,28px);margin:38px 0 8px;color:var(--gold2)}
+a{color:var(--gold2)}.muted,.sale{color:var(--muted)}.sale{font-weight:700;color:var(--gold2);margin:0}li{margin:6px 0}
+.note{border-left:4px solid var(--gold);background:var(--card);padding:12px 18px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:24px;margin:36px 0}.card h2{margin-top:8px}.price{color:var(--gold);font-size:30px;font-weight:800}
+.btn{display:inline-block;background:var(--gold);color:#1a1200;font-weight:800;padding:14px 26px;border-radius:12px;text-decoration:none}
+pre{background:#0c0a06;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5}code{background:#0c0a06;border-radius:6px;padding:1px 6px;color:var(--gold2)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--gold2)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}footer{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;border-top:1px solid var(--line);margin-top:48px}footer a{color:var(--muted);display:inline-block;padding:6px 2px}
 </style>
-<meta property="og:image" content="https://sowltec.com/assets/obsidian-brain.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sowltec.com/assets/obsidian-brain.webp">
 </head>
 <body>
 <div class="wrap">
-<p><a href="https://sowltec.com/">← SOWL TECH</a></p>
-<h1>AI memory and second brain for solo founders</h1>
-<p class="muted">By Saint Elmo, SOWL TECH — built solo in the UK. Proof over hype.</p>
-<p>A solo founder is the memory of the whole company: decisions, prices, customer notes, what was tried and what failed. A second brain moves that memory out of your head and into a system your AI can search — without handing your knowledge to a platform you do not control.</p>
-<h2>Own the files first</h2>
-<p>Keep notes as plain markdown in a local vault. If a tool disappears tomorrow, your knowledge does not. Local-first is not nostalgia; it is ownership.</p>
-<h2>Govern the recall</h2>
-<p>Decide which folders the AI may read, require citations for every answer, and make unknown questions fail clearly. Governed recall turns a chatbot into a personal AI agent you can audit — agent memory with receipts, the foundation of reliable AI automation.</p>
-<h2>Compact, keep receipts</h2>
-<p>SOWL TECH calls it a skydive: dive into the work, compact the context down to essentials, keep the receipts. Short summaries linked to source notes beat long transcripts nobody reads again.</p>
-<div class="card">
-<div class="price">£19.99</div>
-<h2>Obsidian Brain RAG Pack</h2>
-<p>Vault template plus bounded, cited recall from your own notes. Founder price, instant download, 14-day money-back guarantee.</p>
-<a class="btn" href="https://sowltech.gumroad.com/l/cgwndj?utm_source=sowltec_site&utm_medium=guide&utm_campaign=obsidian_rag_pack">Get the pack →</a>
-</div>
-<div class="card">
-<div class="price">£39</div>
-<h2>Operator OS — Founder Edition</h2>
-<p>The wider operating system: governed AI workflows, templates, skills and audit habits for running a one-person company with AI. Founder price, 14-day money-back guarantee, MIT core disclosed honestly.</p>
-<a class="btn" href="https://sowltech.gumroad.com/l/sqrbsz">Get Operator OS →</a>
-</div>
-<p>More guides: <a href="https://sowltec.com/guides/claude-code-for-beginners/">Claude Code for beginners</a> · <a href="https://sowltec.com/guides/obsidian-rag-tutorial/">Obsidian RAG tutorial</a></p>
+<p><a href="/">← SOWL TECH</a> · <a href="/#products">Products</a> · <a href="/free/">Free packs</a></p>
+<main>
+<h1>How to build an AI second brain you own</h1>
+<p class="muted">By Saint Elmo, SOWL TECH, Gloucester, UK · Updated 24 December 2026</p>
+<p>If you run a business alone, you are its memory. You know why you changed the price, what the client agreed to, and which supplier let you down. Your AI knows none of it, so every conversation starts with you explaining things again.</p>
+<p>A second brain fixes that with ordinary files: short notes your AI can look up when it needs them. Here is a version small enough to keep going.</p>
+<h2>Record four things, not everything</h2>
+<div class="scroll"><table><tr><th>Type</th><th>Example</th><th>When to write it</th></tr>
+<tr><td><strong>Decisions</strong></td><td>Raised the pilot price to £599</td><td>The day you decide</td></tr>
+<tr><td><strong>Facts</strong></td><td>Refund window is 14 days</td><td>When it is set or changes</td></tr>
+<tr><td><strong>Lessons</strong></td><td>Tuesday emails got more replies</td><td>When you have evidence</td></tr>
+<tr><td><strong>Open loops</strong></td><td>Waiting for the accountant on VAT</td><td>When you hand something over</td></tr></table></div>
+<p>Leave out meeting transcripts and saved articles. They bury the notes that matter.</p>
+<h2>Copy this decision template</h2>
+<p>Decisions are the most valuable notes, because the reasons are the first thing you forget.</p>
+<pre># Decision: raise the pilot price to £599
+Date: 2026-12-01
+Decided by: me
+Why: £450 did not cover setup time
+Considered: £450 with no support calls (rejected, clients need them)
+Evidence: time log, October and November
+Review on: 2027-03-01</pre>
+<h2>Set the rules for your AI</h2>
+<ol><li><strong>Look first.</strong> Check the notes before answering anything about the business.</li><li><strong>Name the source.</strong> Say which note each fact came from.</li><li><strong>Admit gaps.</strong> If it is not in the notes, say so.</li><li><strong>Ask before saving.</strong> The AI may suggest a new note, but you approve it. One wrong "fact" in your notes will be repeated for months.</li></ol>
+<h2>The 15-minute weekly review</h2>
+<ol><li>Write up any decision you made but did not record.</li><li>Close or chase each open loop.</li><li>Correct one note that is now out of date.</li><li>Ask your AI three questions about the week and check its answers against the notes.</li></ol>
+<p>That last step is your early warning. If the answers drift, you will find out from a test and not from a customer.</p>
+<h2>Own the files</h2>
+<p>Keep the notes as plain Markdown in a folder you control, with a backup. Apps come and go, and a text file will still open in ten years. It also means you can change AI provider without starting again.</p>
+<p>Next step: the <a href="/guides/obsidian-rag-tutorial/">Obsidian RAG tutorial</a> shows how to connect the notes to your AI, with a working script.</p>
+<div class="card"><div class="price">£39</div><p class="sale" data-launch>About £29.25 with code LAUNCH25, ends 6 January 2027<span data-countdown></span></p>
+<h2>Operator OS: Founder Edition</h2><p>The complete version of this system: six templates (decision record, escalation matrix, recall map, retrieval log, source register, audit row), six operator skills, a demo vault and a worked first decision. Built on a public MIT-licensed core.</p><a class="btn" href="https://sowltech.gumroad.com/l/sqrbsz/LAUNCH25?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=operator_os">Get Operator OS →</a><p class="muted">Instant download · one-time payment · 14-day money-back guarantee</p></div>
+<p>Only want the memory part? The <a href="https://sowltech.gumroad.com/l/cgwndj/LAUNCH25?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=obsidian_rag_pack">Obsidian Brain RAG Pack</a> is £19.99.</p>
+<h2>Common questions</h2><p><strong>What is an AI second brain?</strong><br>A set of notes, organised so that an AI assistant can look things up in them and answer from your own records.</p><p><strong>Is ChatGPT or Claude memory enough?</strong><br>It is handy for preferences, but it is stored with that provider and harder to check or move. Plain files work with any tool.</p>
+</main>
+<p><strong>More guides:</strong> <a href="/guides/claude-code-for-beginners/">Claude Code for beginners</a> · <a href="/guides/obsidian-rag-tutorial/">Obsidian RAG tutorial</a> · <a href="/guides/eu-ai-act-fria-template/">EU AI Act FRIA template</a> · <a href="/guides/ai-receptionist-uk/">AI receptionist for UK businesses</a></p>
 <footer>
 <p><strong>SOWL TECH</strong> · Legal / trading name: SOWL TECH LTD · Built solo in the United Kingdom · Proof over hype 🦉</p>
 <p>Support: <a href="mailto:st_elmo@sowltec.com">st_elmo@sowltec.com</a> — we aim to respond within 2 business days. Business address: 5 St Aldate Street, Gloucester, GL1 1RP, United Kingdom</p>
-<p><a href="../../about.html">About</a> · <a href="../../contact.html">Contact</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="../../refunds.html">Refunds</a> · <a href="../../delivery.html">Delivery</a> · <a href="../../faq.html">FAQ</a> · <a href="../../index.html">Home</a></p>
+<p><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/delivery">Delivery</a> · <a href="/faq">FAQ</a> · <a href="/">Home</a></p>
 <p>Checkout and digital delivery are handled by <a href="https://sowltech.gumroad.com/">Gumroad</a>. All purchases are one-time payments. No recurring billing.</p>
-<p>Last updated: 23 December 2026 · By truth, by right, by will.</p>
+<p>Last updated: 24 December 2026</p>
 </footer>
 </div>
+<script src="/assets/launch.js" defer></script>
 </body>
 </html>

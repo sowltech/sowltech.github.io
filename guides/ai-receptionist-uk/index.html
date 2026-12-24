@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>AI Receptionist UK: How to Build Your Own With Twilio | SOWL TECH</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="description" content="How a UK small business can build an AI receptionist with Twilio: the parts, a word-for-word call script, privacy rules, running costs and ten test calls. DIY guide.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sowltec.com/guides/ai-receptionist-uk/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SOWL TECH"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="AI Receptionist UK: How to Build Your Own With Twilio"><meta property="og:description" content="How a UK small business can build an AI receptionist with Twilio: the parts, a word-for-word call script, privacy rules, running costs and ten test calls. DIY guide."><meta property="og:url" content="https://sowltec.com/guides/ai-receptionist-uk/">
+<meta property="og:image" content="https://sowltec.com/assets/og-ai-receptionist.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "AI receptionist for UK small businesses: how to build your own", "description": "How a UK small business can build an AI receptionist with Twilio: the parts, a word-for-word call script, privacy rules, running costs and ten test calls. DIY guide.", "image": "https://sowltec.com/assets/og-ai-receptionist.jpg", "dateModified": "2026-12-24", "inLanguage": "en-GB", "mainEntityOfPage": "https://sowltec.com/guides/ai-receptionist-uk/", "author": {"@type": "Person", "name": "Saint Elmo", "url": "https://sowltec.com/about"}, "publisher": {"@type": "Organization", "name": "SOWL TECH", "url": "https://sowltec.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sowltec.com/"}, {"@type": "ListItem", "position": 2, "name": "AI receptionist for UK businesses", "item": "https://sowltec.com/guides/ai-receptionist-uk/"}]}]</script>
+<style>
+:root{--bg:#070604;--card:#17130b;--gold:#f5c542;--gold2:#ffe08a;--text:#fff8e7;--muted:#cbbd9a;--line:#3a2f18}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;overflow-wrap:break-word}
+.wrap{max-width:800px;margin:0 auto;padding:24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;color:var(--gold)}h2{font-size:clamp(22px,4vw,28px);margin:38px 0 8px;color:var(--gold2)}
+a{color:var(--gold2)}.muted,.sale{color:var(--muted)}.sale{font-weight:700;color:var(--gold2);margin:0}li{margin:6px 0}
+.note{border-left:4px solid var(--gold);background:var(--card);padding:12px 18px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:24px;margin:36px 0}.card h2{margin-top:8px}.price{color:var(--gold);font-size:30px;font-weight:800}
+.btn{display:inline-block;background:var(--gold);color:#1a1200;font-weight:800;padding:14px 26px;border-radius:12px;text-decoration:none}
+pre{background:#0c0a06;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5}code{background:#0c0a06;border-radius:6px;padding:1px 6px;color:var(--gold2)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--gold2)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}footer{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;border-top:1px solid var(--line);margin-top:48px}footer a{color:var(--muted);display:inline-block;padding:6px 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="/">← SOWL TECH</a> · <a href="/#products">Products</a> · <a href="/free/">Free packs</a></p>
+<main>
+<h1>AI receptionist for UK small businesses: how to build your own</h1>
+<p class="muted">By Saint Elmo, SOWL TECH, Gloucester, UK · Updated 24 December 2026</p>
+<p>You are up a ladder, the phone rings, and the caller rings the next firm on the list. An AI receptionist answers instead. It takes the name, number and job, and sends you a summary. This guide explains what is involved, so you can decide whether to build one, buy a service, or stick with voicemail.</p>
+<h2>Is it right for you?</h2>
+<div class="scroll"><table><tr><th>Option</th><th>Best when</th><th>Watch out for</th></tr>
+<tr><td><strong>Build it yourself</strong></td><td>You are comfortable with online accounts, or have a developer</td><td>You maintain it</td></tr>
+<tr><td><strong>AI answering service</strong></td><td>You want it running soon with little effort</td><td>Monthly fees and less control</td></tr>
+<tr><td><strong>Human answering service</strong></td><td>Calls are sensitive or complicated</td><td>Usually the highest cost per call</td></tr></table></div>
+<h2>The five parts</h2>
+<ol><li><strong>A phone number.</strong> Twilio can provide a UK number. It may ask for proof of identity and address first, so allow time for that. You can also forward your existing number when you do not answer.</li><li><strong>Speech to text,</strong> which turns the caller's words into writing.</li><li><strong>The AI model,</strong> which chooses the next reply using your instructions.</li><li><strong>Text to speech,</strong> which says the reply aloud.</li><li><strong>A handover:</strong> a text or email summary to you, and a way to reach a person.</li></ol>
+<p>Twilio connects the call to your own small web service. Before you add any AI, prove that the phone line works with a fixed message like this:</p>
+<pre>&lt;Response&gt;
+  &lt;Say language="en-GB"&gt;Hello, you're through to the automated
+    assistant at Smith Plumbing.&lt;/Say&gt;
+  &lt;Gather input="speech" language="en-GB" action="/reply"&gt;
+    &lt;Say language="en-GB"&gt;What can we help you with?&lt;/Say&gt;
+  &lt;/Gather&gt;
+&lt;/Response&gt;</pre>
+<h2>A call script that works</h2>
+<p>Ask one question at a time and read details back.</p>
+<pre>GREETING   "Hello, you're through to Smith Plumbing. I'm an automated
+           assistant. I can take the details and Dave will call back."
+URGENT?    "Is this an emergency, or can it wait for a call back?"
+NAME       "Can I take your name?"
+NUMBER     "And the best number?"  Read it back digit by digit.
+JOB        "Briefly, what's the problem, and what's your postcode?"
+CLOSE      "Thanks, Priya. Dave will ring you on that number today."
+HUMAN      If they ask for a person, put them through or take a message.</pre>
+<p>Give it firm limits: never quote a price, never promise a time you have not set, and never diagnose. For anything dangerous, it should give the right emergency number straight away. In a gas trade, for example, that is the National Gas Emergency Service on 0800 111 999.</p>
+<h2>UK privacy basics</h2>
+<ul><li><strong>Say it is automated</strong> at the start of the call.</li><li><strong>Tell callers if you record or transcribe,</strong> and why. Names, numbers and transcripts are personal data under UK GDPR.</li><li><strong>Keep less.</strong> Set a deletion date for transcripts and update your privacy notice.</li><li><strong>Do not reuse numbers for marketing</strong> without checking the rules on consent. The <a href="https://ico.org.uk/for-organisations/">ICO's guidance for organisations</a> is the place to start.</li></ul>
+<h2>What it costs to run</h2>
+<p>Expect separate charges for the phone number, call minutes, speech services, the AI model and hosting. Prices change, so do not trust a figure in a blog post, including this one. List your expected calls and average minutes, multiply by each provider's current price, then set a spending limit on every account.</p>
+<h2>Ten test calls before you go live</h2>
+<ol><li>A simple booking</li><li>A strong regional accent</li><li>A caller in a noisy van</li><li>Someone who gives a wrong number, then corrects it</li><li>An emergency</li><li>"Can I speak to a person?"</li><li>"How much will it cost?"</li><li>A long silence</li><li>An angry caller</li><li>A sales call</li></ol>
+<p>Listen to all ten. If it invents a price or loses a number, fix that before a real customer hears it.</p>
+<div class="card"><div class="price">£49</div><p class="sale" data-launch>About £36.75 with code LAUNCH25, ends 6 January 2027<span data-countdown></span></p>
+<h2>AI Receptionist DIY Kit</h2><p>A build guide, word-for-word call scripts, a system prompt template, a Twilio wiring checklist, example Python webhook code, 30 test-call scenarios and a cost worksheet. You use your own Twilio and AI accounts and pay those providers directly.</p><a class="btn" href="https://sowltech.gumroad.com/l/pitojr/LAUNCH25?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=ai_receptionist">Get the receptionist kit →</a><p class="muted">Instant download · one-time payment · 14-day money-back guarantee</p></div>
+<h2>Common questions</h2><p><strong>Do I have to tell callers they are speaking to an AI?</strong><br>Say so at the start of the call. It is fairer to callers, and for people in the EU the AI Act includes a duty to make it clear.</p><p><strong>Can I keep my existing business number?</strong><br>Yes. Most phone providers let you divert calls you do not answer to another number, including one from Twilio.</p>
+</main>
+<p><strong>More guides:</strong> <a href="/guides/claude-code-for-beginners/">Claude Code for beginners</a> · <a href="/guides/obsidian-rag-tutorial/">Obsidian RAG tutorial</a> · <a href="/guides/ai-memory-second-brain/">AI memory and second brain</a> · <a href="/guides/eu-ai-act-fria-template/">EU AI Act FRIA template</a></p>
+<footer>
+<p><strong>SOWL TECH</strong> · Legal / trading name: SOWL TECH LTD · Built solo in the United Kingdom · Proof over hype 🦉</p>
+<p>Support: <a href="mailto:st_elmo@sowltec.com">st_elmo@sowltec.com</a> — we aim to respond within 2 business days. Business address: 5 St Aldate Street, Gloucester, GL1 1RP, United Kingdom</p>
+<p><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/delivery">Delivery</a> · <a href="/faq">FAQ</a> · <a href="/">Home</a></p>
+<p>Checkout and digital delivery are handled by <a href="https://sowltech.gumroad.com/">Gumroad</a>. All purchases are one-time payments. No recurring billing.</p>
+<p>Last updated: 24 December 2026</p>
+</footer>
+</div>
+<script src="/assets/launch.js" defer></script>
+</body>
+</html>

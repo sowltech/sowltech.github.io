@@ -4,58 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>Claude Code for Beginners — Start AI Coding With No Coding Background | SOWL TECH</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="A plain-English Claude Code and Codex starter guide for beginners: plan first, prompt with proof, test every change. AI Coding Starter Bundle £9.99, 14-day guarantee.">
+<title>Claude Code Guide for Beginners: Your First Tested Build | SOWL TECH</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="description" content="A plain-English Claude Code guide for non-coders: plan a small task, control what the AI may change, test the result and recover when it breaks. Free step-by-step method.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sowltec.com/guides/claude-code-for-beginners/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="SOWL TECH">
-<meta property="og:title" content="Claude Code for Beginners — No Coding Background Needed">
-<meta property="og:description" content="Plan first, prompt with proof, test every change. The SOWL TECH beginner route into AI coding.">
-<meta property="og:url" content="https://sowltec.com/guides/claude-code-for-beginners/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SOWL TECH"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Claude Code Guide for Beginners: Your First Tested Build"><meta property="og:description" content="A plain-English Claude Code guide for non-coders: plan a small task, control what the AI may change, test the result and recover when it breaks. Free step-by-step method."><meta property="og:url" content="https://sowltec.com/guides/claude-code-for-beginners/">
+<meta property="og:image" content="https://sowltec.com/assets/og-ai-coding-starter.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code guide for beginners: plan, build and test your first task", "description": "A plain-English Claude Code guide for non-coders: plan a small task, control what the AI may change, test the result and recover when it breaks. Free step-by-step method.", "image": "https://sowltec.com/assets/og-ai-coding-starter.jpg", "dateModified": "2026-12-24", "inLanguage": "en-GB", "mainEntityOfPage": "https://sowltec.com/guides/claude-code-for-beginners/", "author": {"@type": "Person", "name": "Saint Elmo", "url": "https://sowltec.com/about"}, "publisher": {"@type": "Organization", "name": "SOWL TECH", "url": "https://sowltec.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sowltec.com/"}, {"@type": "ListItem", "position": 2, "name": "Claude Code for beginners", "item": "https://sowltec.com/guides/claude-code-for-beginners/"}]}]</script>
 <style>
-:root{--bg:#0a0c1c;--card:#141833;--gold:#f5c542;--blue:#78c8ff;--text:#f2f4ff;--muted:#aab3d6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.wrap{max-width:820px;margin:0 auto;padding:24px}h1{font-size:clamp(32px,6vw,52px);line-height:1.15}
-a{color:var(--blue)}.muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid #262c5c;border-radius:16px;padding:22px;margin:28px 0}
-.price{color:var(--gold);font-size:28px;font-weight:800}
-.btn{display:inline-block;background:var(--gold);color:#141414;font-weight:800;padding:12px 24px;border-radius:12px;text-decoration:none}
-footer{text-align:center;color:var(--muted);padding:40px 16px}
+:root{--bg:#070604;--card:#17130b;--gold:#f5c542;--gold2:#ffe08a;--text:#fff8e7;--muted:#cbbd9a;--line:#3a2f18}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;overflow-wrap:break-word}
+.wrap{max-width:800px;margin:0 auto;padding:24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;color:var(--gold)}h2{font-size:clamp(22px,4vw,28px);margin:38px 0 8px;color:var(--gold2)}
+a{color:var(--gold2)}.muted,.sale{color:var(--muted)}.sale{font-weight:700;color:var(--gold2);margin:0}li{margin:6px 0}
+.note{border-left:4px solid var(--gold);background:var(--card);padding:12px 18px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:24px;margin:36px 0}.card h2{margin-top:8px}.price{color:var(--gold);font-size:30px;font-weight:800}
+.btn{display:inline-block;background:var(--gold);color:#1a1200;font-weight:800;padding:14px 26px;border-radius:12px;text-decoration:none}
+pre{background:#0c0a06;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5}code{background:#0c0a06;border-radius:6px;padding:1px 6px;color:var(--gold2)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--gold2)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}footer{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;border-top:1px solid var(--line);margin-top:48px}footer a{color:var(--muted);display:inline-block;padding:6px 2px}
 </style>
-<meta property="og:image" content="https://sowltec.com/assets/ai-coding-starter.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sowltec.com/assets/ai-coding-starter.webp">
 </head>
 <body>
 <div class="wrap">
-<p><a href="https://sowltec.com/">← SOWL TECH</a></p>
-<h1>Claude Code for beginners: start AI coding with no coding background</h1>
-<p class="muted">By Saint Elmo, SOWL TECH — built solo in the UK. Proof over hype.</p>
-<p>You do not need a computer science degree to build with an AI coding agent like Claude Code or Codex — this is vibe coding with guardrails, and it works alongside ChatGPT too. You need a method that stops the AI guessing and makes it prove its work: prompt engineering, context engineering and simple AI evals. This is the exact route SOWL TECH uses.</p>
-<h2>1. Plan before you prompt</h2>
-<p>Write one sentence for the outcome, one for what must not change, and one for how you will know it worked. A vague prompt gets a vague build. A bounded prompt gets a testable result.</p>
-<h2>2. Make the AI show its working</h2>
-<p>Ask for the plan first, approve it, then let it build in small steps. After each step, run the test or open the result yourself. Never accept “done” without evidence you can see.</p>
-<h2>3. Test like a sceptic</h2>
-<p>Start from a failing baseline on purpose. In the SOWL TECH practice exercise, the starter code passes 1 of 8 tests; the reference solution passes 8 of 8. Watching that gap close is how you learn what good looks like — and how you catch an AI claiming success it has not earned.</p>
-<h2>4. Keep receipts</h2>
-<p>Save the prompt, the plan, the test output and the final result together. Next time, you start from proof instead of memory. That habit is worth more than any single tool.</p>
-<div class="card">
-<div class="price">£9.99</div>
-<h2>AI Coding Starter Bundle: Claude Code + Codex Field Guides</h2>
-<p>Two plain-English field guides, a tested practice exercise (1/8 baseline to 8/8 reference), templates and a 30-minute start guide. Founder price, instant download, 14-day money-back guarantee. Not affiliated with Anthropic or OpenAI, and no income is promised — this teaches a method, honestly.</p>
-<a class="btn" href="https://sowltech.gumroad.com/l/bovbk">Get the bundle →</a>
-</div>
-<p>More guides: <a href="https://sowltec.com/guides/obsidian-rag-tutorial/">Obsidian RAG tutorial</a> · <a href="https://sowltec.com/guides/ai-memory-second-brain/">AI memory and second brain</a></p>
+<p><a href="/">← SOWL TECH</a> · <a href="/#products">Products</a> · <a href="/free/">Free packs</a></p>
+<main>
+<h1>Claude Code guide for beginners: plan, build and test your first task</h1>
+<p class="muted">By Saint Elmo, SOWL TECH, Gloucester, UK · Updated 24 December 2026</p>
+<p>Claude Code is Anthropic's AI coding agent. You describe a job in plain English; it reads the files in your folder, suggests changes, and can edit files and run commands when you allow it. You do not need to be a programmer to get something useful from it. You do need a method for checking its work, and that is what this guide teaches.</p>
+<h2>What you need before you start</h2>
+<ul><li><strong>An account.</strong> Claude Code needs a paid Claude plan or API billing. Check the <a href="https://code.claude.com/docs">official documentation</a> for current options and installation steps, because these change.</li>
+<li><strong>A practice folder.</strong> Make a new, empty folder. Do not start in a folder that holds anything you would miss.</li>
+<li><strong>One small job.</strong> "Rename these 20 files by date" is a good first job. "Build me an app" is not.</li></ul>
+<h2>Step 1: write the brief before you prompt</h2>
+<p>Most disappointing results start with a vague request. Write three sentences first: the outcome, what must not change, and how you will know it worked.</p>
+<pre>Outcome: a script that lists every invoice in this folder with its date and total.
+Do not change: any of the invoice files themselves.
+Done means: the total matches the one I added up by hand (£412.50).</pre>
+<p>The last line matters most. It gives you something to check that does not rely on the AI's opinion of its own work.</p>
+<h2>Step 2: ask for a plan first</h2>
+<p>Paste your brief and add: <em>"Show me your plan before you change anything."</em> Read the plan. If a step surprises you, ask why. It is far cheaper to correct a plan than to unpick a finished build.</p>
+<h2>Step 3: approve small steps</h2>
+<p>Claude Code asks permission before it edits files or runs commands. While you are learning, leave those prompts switched on and read them. If you do not understand a command, ask: <em>"Explain what that command does and what it could delete."</em></p>
+<h2>Step 4: test it yourself</h2>
+<p>When the AI says it is finished, treat that as a claim, not a result. Run the script. Open the file. Compare the total with your own figure. Then try to break it: what happens with an empty folder, or an invoice with no date?</p>
+<p>Our practice exercise is built around this habit. The starter code passes 1 of 8 tests on purpose. You direct the repair, rerun the tests yourself, and finish when all 8 pass.</p>
+<h2>Step 5: save the instructions that worked</h2>
+<p>Claude Code reads a file called <code>CLAUDE.md</code> in your project folder at the start of each session. Put your standing rules there so you do not repeat them:</p>
+<pre># Project rules
+- Never edit files in /invoices. Read only.
+- Show a plan before changing more than one file.
+- Run the tests after every change and show me the output.</pre>
+<h2>When it goes wrong</h2>
+<div class="scroll"><table><tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>It says "fixed", but nothing changed</td><td>Ask it to run the test and show you the output.</td></tr>
+<tr><td>It keeps trying the same fix</td><td>Stop. Start a fresh session with your brief and the exact error message.</td></tr>
+<tr><td>It changed files you did not expect</td><td>Restore your backup, then add a "do not change" line to your brief.</td></tr>
+<tr><td>You have lost track</td><td>Ask for a summary: what changed, what was tested, and what is still unknown.</td></tr></table></div>
+<h2>Claude Code or Codex?</h2>
+<p>Both are capable coding agents and the method above works with either. If you already pay for Claude, start with Claude Code. If you already pay for ChatGPT, start with Codex. Learning to brief and check the work matters more than which one you choose.</p>
+<div class="card"><div class="price">£9.99</div><p class="sale" data-launch>About £7.49 with code LAUNCH25, ends 6 January 2027<span data-countdown></span></p>
+<h2>AI Coding Starter Bundle</h2><p>Two 15-page field guides (Claude Code and Codex), the 1-of-8 to 8-of-8 practice exercise, project-rules templates and a Start Here sheet for your first 30 minutes. Not affiliated with Anthropic or OpenAI.</p><a class="btn" href="https://sowltech.gumroad.com/l/bovbk/LAUNCH25?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=ai_coding_starter">Get the starter bundle →</a><p class="muted">Instant download · one-time payment · 14-day money-back guarantee</p></div>
+<p>Not ready to buy? <a href="https://sowltech.gumroad.com/l/zfhaen?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=free_first_win">AI Coding First Win</a> is a free 20-minute repair exercise.</p>
+<h2>Common questions</h2><p><strong>Can I use Claude Code if I cannot code?</strong><br>Yes, for small jobs you can check yourself. You need to be able to describe the outcome and test the result. For anything handling payments, personal data or security, have an experienced developer review it.</p><p><strong>Is Claude Code free?</strong><br>No. It needs a paid Claude plan or API billing. Check Anthropic's documentation for current prices.</p>
+</main>
+<p><strong>More guides:</strong> <a href="/guides/obsidian-rag-tutorial/">Obsidian RAG tutorial</a> · <a href="/guides/ai-memory-second-brain/">AI memory and second brain</a> · <a href="/guides/eu-ai-act-fria-template/">EU AI Act FRIA template</a> · <a href="/guides/ai-receptionist-uk/">AI receptionist for UK businesses</a></p>
 <footer>
 <p><strong>SOWL TECH</strong> · Legal / trading name: SOWL TECH LTD · Built solo in the United Kingdom · Proof over hype 🦉</p>
 <p>Support: <a href="mailto:st_elmo@sowltec.com">st_elmo@sowltec.com</a> — we aim to respond within 2 business days. Business address: 5 St Aldate Street, Gloucester, GL1 1RP, United Kingdom</p>
-<p><a href="../../about.html">About</a> · <a href="../../contact.html">Contact</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="../../refunds.html">Refunds</a> · <a href="../../delivery.html">Delivery</a> · <a href="../../faq.html">FAQ</a> · <a href="../../index.html">Home</a></p>
+<p><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/delivery">Delivery</a> · <a href="/faq">FAQ</a> · <a href="/">Home</a></p>
 <p>Checkout and digital delivery are handled by <a href="https://sowltech.gumroad.com/">Gumroad</a>. All purchases are one-time payments. No recurring billing.</p>
-<p>Last updated: 23 December 2026 · By truth, by right, by will.</p>
+<p>Last updated: 24 December 2026</p>
 </footer>
 </div>
+<script src="/assets/launch.js" defer></script>
 </body>
 </html>

@@ -4,56 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>Obsidian RAG Tutorial — Give Your AI a Memory From Your Own Notes | SOWL TECH</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="How Obsidian RAG (retrieval-augmented generation) works in plain English: a vault template plus bounded, cited recall so your AI agents answer from your notes, not guesses — AI memory you own, with local LLM options. Obsidian Brain RAG Pack £19.99, 14-day guarantee.">
+<title>Obsidian RAG Tutorial: Let AI Answer From Your Own Notes | SOWL TECH</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="description" content="Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested 20-line Python recall script and a five-question check. No embeddings needed.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sowltec.com/guides/obsidian-rag-tutorial/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="SOWL TECH">
-<meta property="og:title" content="Obsidian RAG Tutorial — Give Your AI a Memory">
-<meta property="og:description" content="Bounded, cited recall from your own Obsidian notes. No guessing, no black box.">
-<meta property="og:url" content="https://sowltec.com/guides/obsidian-rag-tutorial/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SOWL TECH"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Obsidian RAG Tutorial: Let AI Answer From Your Own Notes"><meta property="og:description" content="Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested 20-line Python recall script and a five-question check. No embeddings needed."><meta property="og:url" content="https://sowltec.com/guides/obsidian-rag-tutorial/">
+<meta property="og:image" content="https://sowltec.com/assets/og-obsidian-brain.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Obsidian RAG tutorial: let AI answer from your own notes", "description": "Build simple, private RAG over your Obsidian vault: folder structure, note format, a tested 20-line Python recall script and a five-question check. No embeddings needed.", "image": "https://sowltec.com/assets/og-obsidian-brain.jpg", "dateModified": "2026-12-24", "inLanguage": "en-GB", "mainEntityOfPage": "https://sowltec.com/guides/obsidian-rag-tutorial/", "author": {"@type": "Person", "name": "Saint Elmo", "url": "https://sowltec.com/about"}, "publisher": {"@type": "Organization", "name": "SOWL TECH", "url": "https://sowltec.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sowltec.com/"}, {"@type": "ListItem", "position": 2, "name": "Obsidian RAG tutorial", "item": "https://sowltec.com/guides/obsidian-rag-tutorial/"}]}]</script>
 <style>
-:root{--bg:#0a0c1c;--card:#141833;--gold:#f5c542;--blue:#78c8ff;--text:#f2f4ff;--muted:#aab3d6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.wrap{max-width:820px;margin:0 auto;padding:24px}h1{font-size:clamp(32px,6vw,52px);line-height:1.15}
-a{color:var(--blue)}.muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid #262c5c;border-radius:16px;padding:22px;margin:28px 0}
-.price{color:var(--gold);font-size:28px;font-weight:800}
-.btn{display:inline-block;background:var(--gold);color:#141414;font-weight:800;padding:12px 24px;border-radius:12px;text-decoration:none}
-footer{text-align:center;color:var(--muted);padding:40px 16px}
+:root{--bg:#070604;--card:#17130b;--gold:#f5c542;--gold2:#ffe08a;--text:#fff8e7;--muted:#cbbd9a;--line:#3a2f18}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px;overflow-wrap:break-word}
+.wrap{max-width:800px;margin:0 auto;padding:24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.15;color:var(--gold)}h2{font-size:clamp(22px,4vw,28px);margin:38px 0 8px;color:var(--gold2)}
+a{color:var(--gold2)}.muted,.sale{color:var(--muted)}.sale{font-weight:700;color:var(--gold2);margin:0}li{margin:6px 0}
+.note{border-left:4px solid var(--gold);background:var(--card);padding:12px 18px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:24px;margin:36px 0}.card h2{margin-top:8px}.price{color:var(--gold);font-size:30px;font-weight:800}
+.btn{display:inline-block;background:var(--gold);color:#1a1200;font-weight:800;padding:14px 26px;border-radius:12px;text-decoration:none}
+pre{background:#0c0a06;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5}code{background:#0c0a06;border-radius:6px;padding:1px 6px;color:var(--gold2)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--gold2)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}footer{text-align:center;color:var(--muted);padding:40px 0;font-size:15px;border-top:1px solid var(--line);margin-top:48px}footer a{color:var(--muted);display:inline-block;padding:6px 2px}
 </style>
-<meta property="og:image" content="https://sowltec.com/assets/obsidian-brain.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sowltec.com/assets/obsidian-brain.webp">
 </head>
 <body>
 <div class="wrap">
-<p><a href="https://sowltec.com/">← SOWL TECH</a></p>
-<h1>Obsidian RAG tutorial: give your AI a memory from your own notes</h1>
-<p class="muted">By Saint Elmo, SOWL TECH — built solo in the UK. Proof over hype.</p>
-<p>RAG stands for retrieval-augmented generation. In plain English: instead of letting an AI answer from memory and guess, you make it look up your own notes first, then answer from what it found — with citations you can check.</p>
-<h2>Why Obsidian works well for this</h2>
-<p>Your Obsidian vault is plain markdown files on your own machine. That means your knowledge stays yours, it is readable by simple tools, and every answer can point back to the exact note it came from.</p>
-<h2>The bounded recall method</h2>
-<p>Three rules keep it honest. First, the bot only searches the folders you allow. Second, it returns the matching pages, not a free-form summary. Third, if nothing matches, it fails clearly instead of inventing an answer. In the SOWL TECH pack, a known task returns the correct pages and an unknown task exits with a clear error — exactly as documented, tested before sale.</p>
-<h2>How to start</h2>
-<p>Structure your vault with clear folders for decisions, projects and reference notes. Write notes with searchable titles. Then connect a recall tool that cites sources — the same pattern AI agents use through MCP (Model Context Protocol) servers, and it pairs well with a local LLM if you want retrieval kept on your own machine — and test it with questions you already know the answer to before trusting it with ones you do not.</p>
-<div class="card">
-<div class="price">£19.99</div>
-<h2>Obsidian Brain RAG Pack — Give Your AI a Memory</h2>
-<p>Vault template, recall bot, skills, templates and a worked example, with honest MIT-core disclosure. Founder price, instant download, 14-day money-back guarantee.</p>
-<a class="btn" href="https://sowltech.gumroad.com/l/cgwndj?utm_source=sowltec_site&utm_medium=guide&utm_campaign=obsidian_rag_pack">Get the pack →</a>
-</div>
-<p>More guides: <a href="https://sowltec.com/guides/claude-code-for-beginners/">Claude Code for beginners</a> · <a href="https://sowltec.com/guides/ai-memory-second-brain/">AI memory and second brain</a></p>
+<p><a href="/">← SOWL TECH</a> · <a href="/#products">Products</a> · <a href="/free/">Free packs</a></p>
+<main>
+<h1>Obsidian RAG tutorial: let AI answer from your own notes</h1>
+<p class="muted">By Saint Elmo, SOWL TECH, Gloucester, UK · Updated 24 December 2026</p>
+<p>RAG stands for retrieval-augmented generation. Before the AI answers, it looks up relevant notes and works from those. It is the difference between "I think your price is £500" and "Your price is £599, from <em>decisions/pricing.md</em>".</p>
+<p>Obsidian suits this well because a vault is just a folder of Markdown files on your own computer. Any tool that can read a text file can read your notes.</p>
+<h2>Do you need embeddings or a vector database?</h2>
+<p>Probably not to begin with.</p>
+<div class="scroll"><table><tr><th>Approach</th><th>Good for</th><th>Drawback</th></tr>
+<tr><td><strong>Index and keywords</strong></td><td>Tidy vaults and clear topics</td><td>Misses notes that use different words</td></tr>
+<tr><td><strong>Embeddings (semantic search)</strong></td><td>Large, untidy vaults</td><td>More setup, and harder to see why a note was chosen</td></tr>
+<tr><td><strong>Paste everything in</strong></td><td>A handful of short notes</td><td>Slow, costly, and long inputs can be cut off</td></tr></table></div>
+<p>Start with the first. It is easy to check and costs nothing to run. Move up only when you can name the questions it fails.</p>
+<h2>Step 1: give the vault a shape</h2>
+<pre>vault/
+  index.md          one line per important note
+  decisions/        what you decided, and why
+  projects/         one note per live project
+  reference/        prices, suppliers, how-tos
+  private/          never read by the AI</pre>
+<h2>Step 2: write notes that can be found</h2>
+<p>Use a specific title, put the answer in the first line, and add a date so old facts are easy to spot.</p>
+<pre>---
+title: Pilot pricing
+updated: 2026-12-01
+---
+The pilot price is £599 per month.
+Why: covers setup time plus two support calls.
+Replaces: the £450 price from September.</pre>
+<h2>Step 3: add bounded recall</h2>
+<p>"Bounded" means the tool may read only the folders you name, returns only a few notes, and says so when it finds nothing. This short Python script does all three. We ran it before publishing. It uses no extra packages and changes no files.</p>
+<pre>import sys
+from pathlib import Path
+
+VAULT = Path(&quot;vault&quot;)                       # your Obsidian folder
+ALLOWED = [&quot;decisions&quot;, &quot;projects&quot;]         # the only folders it may read
+
+words = {w.lower() for w in sys.argv[1:] if len(w) &gt; 3}
+hits = []
+for folder in ALLOWED:
+    for note in (VAULT / folder).rglob(&quot;*.md&quot;):
+        text = note.read_text(encoding=&quot;utf-8&quot;).lower()
+        score = sum(word in text for word in words)
+        if score:
+            hits.append((score, note))
+
+if not hits:
+    sys.exit(&quot;No matching notes. Do not guess.&quot;)
+for score, note in sorted(hits, key=lambda h: (-h[0], str(h[1])))[:5]:
+    print(score, note)
+</pre>
+<p>Save it as <code>recall.py</code> next to your vault and run it:</p>
+<pre>$ python3 recall.py what is the pilot price
+2 vault/decisions/pricing.md
+
+$ python3 recall.py holiday rota
+No matching notes. Do not guess.</pre>
+<h2>Step 4: tell the AI how to use what it finds</h2>
+<pre>Answer only from the notes below. Name the note each fact came from.
+If the notes do not contain the answer, say "not in my notes" and stop.</pre>
+<h2>Step 5: test it with five questions</h2>
+<ol><li>Three questions whose answers you know are in the vault.</li><li>One question whose answer is not there. It should say so.</li><li>One question where an old note and a new note disagree. It should use the newer one and mention the conflict.</li></ol>
+<p>If it fails, fix the notes before you change the tool. An unclear title or a missing index line is the usual cause.</p>
+<h2>Keeping it private</h2>
+<p>The script above runs entirely on your computer. If you then paste the notes into a cloud AI, those notes go to that provider. For sensitive material, use a model that runs on your own machine, and keep passwords and customer records out of the vault altogether.</p>
+<div class="card"><div class="price">£19.99</div><p class="sale" data-launch>About £14.99 with code LAUNCH25, ends 6 January 2027<span data-countdown></span></p>
+<h2>Obsidian Brain RAG Pack</h2><p>A ready-made vault template with index and recall map, a shortcut bot that tells you which 1 to 5 pages to load for a task, a recall skill, templates and a 15-minute setup guide. Built on an MIT-licensed core.</p><a class="btn" href="https://sowltech.gumroad.com/l/cgwndj/LAUNCH25?utm_source=sowltec_site&amp;utm_medium=guide&amp;utm_campaign=obsidian_rag_pack">Get the Obsidian pack →</a><p class="muted">Instant download · one-time payment · 14-day money-back guarantee</p></div>
+<h2>Common questions</h2><p><strong>Does Obsidian have RAG built in?</strong><br>Not as a core feature. You can add it with community plugins, or use an outside tool that reads your vault folder, as this tutorial does.</p><p><strong>Can I do this without sending my notes to the cloud?</strong><br>Yes. The recall step runs locally. To keep the answering step private as well, use a local model.</p>
+</main>
+<p><strong>More guides:</strong> <a href="/guides/claude-code-for-beginners/">Claude Code for beginners</a> · <a href="/guides/ai-memory-second-brain/">AI memory and second brain</a> · <a href="/guides/eu-ai-act-fria-template/">EU AI Act FRIA template</a> · <a href="/guides/ai-receptionist-uk/">AI receptionist for UK businesses</a></p>
 <footer>
 <p><strong>SOWL TECH</strong> · Legal / trading name: SOWL TECH LTD · Built solo in the United Kingdom · Proof over hype 🦉</p>
 <p>Support: <a href="mailto:st_elmo@sowltec.com">st_elmo@sowltec.com</a> — we aim to respond within 2 business days. Business address: 5 St Aldate Street, Gloucester, GL1 1RP, United Kingdom</p>
-<p><a href="../../about.html">About</a> · <a href="../../contact.html">Contact</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="../../refunds.html">Refunds</a> · <a href="../../delivery.html">Delivery</a> · <a href="../../faq.html">FAQ</a> · <a href="../../index.html">Home</a></p>
+<p><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/delivery">Delivery</a> · <a href="/faq">FAQ</a> · <a href="/">Home</a></p>
 <p>Checkout and digital delivery are handled by <a href="https://sowltech.gumroad.com/">Gumroad</a>. All purchases are one-time payments. No recurring billing.</p>
-<p>Last updated: 23 December 2026 · By truth, by right, by will.</p>
+<p>Last updated: 24 December 2026</p>
 </footer>
 </div>
+<script src="/assets/launch.js" defer></script>
 </body>
 </html>
