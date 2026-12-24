@@ -1,15 +1,25 @@
-// LAUNCH25 ends 2027-01-06 23:59 UTC. After that this hides every offer label and
-// strips the code from Gumroad links, so no expired discount is ever advertised.
+// Campaign links default to ordinary product URLs if the script is unavailable.
+// The shop remains authoritative for code eligibility, remaining uses and final price.
 (() => {
-  const left = Date.parse('2027-01-06T23:59:00Z') - Date.now();
-  const live = left > 0;
-  document.querySelectorAll('[data-launch]').forEach(el => { el.hidden = !live; });
-  if (!live) {
-    document.querySelectorAll('a[href*="/LAUNCH25"]').forEach(a => { a.href = a.href.replace('/LAUNCH25', ''); });
-    return;
+  const expiry = Date.parse('2027-01-06T23:59:00Z');
+  const labels = document.querySelectorAll('[data-launch]');
+  const links = [...document.querySelectorAll('a[data-launch-link]')].map(a => ({a, original: a.getAttribute('href')}));
+  const countdowns = document.querySelectorAll('[data-countdown]');
+  function refresh() {
+    const left = expiry - Date.now();
+    const live = left > 0;
+    labels.forEach(el => { el.hidden = !live; });
+    links.forEach(({a, original}) => {
+      a.setAttribute('href', live ? original.replace(/(gumroad\.com\/l\/[a-z0-9]+)(?=\?|$)/, '$1/LAUNCH25') : original);
+    });
+    countdowns.forEach(el => {
+      const days = Math.ceil(left / 864e5);
+      el.textContent = live ? (days > 1 ? ` (${days} days left)` : ' (last day)') : '';
+    });
+    return live;
   }
-  const days = Math.ceil(left / 864e5);
-  document.querySelectorAll('[data-countdown]').forEach(el => {
-    el.textContent = days > 1 ? ` (${days} days left)` : ' (last day)';
-  });
+  refresh();
+  setInterval(refresh, 1000 * 30);
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', refresh);
 })();
